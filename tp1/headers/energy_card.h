@@ -14,6 +14,7 @@ public:
     virtual ~EnergyCard() override = default;
 
     virtual void displayInfo() override;
+    string getEnergyType() const;
 
 };
 

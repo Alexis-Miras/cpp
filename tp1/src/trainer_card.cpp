@@ -9,6 +9,10 @@ trainerEffect(trainerEffect)
 {
 }
 
+void TrainerCard::displayInfo() {
+    cout << "Trainer Card - Name: " << getCardName() << ", Effect: " << trainerEffect << endl;
+}
+
 void TrainerCard::healAll() {
     cout << "heal all your action pokemon" << endl;
 }

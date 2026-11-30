@@ -6,3 +6,7 @@ Card::Card(string name):
 cardName(name)
 {
 }
+
+string Card::getCardName() const {
+    return cardName;
+}
