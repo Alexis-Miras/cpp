@@ -29,11 +29,11 @@ attacks {
 {
 }
 
-void PokemonCard::displayInfo() {
+void PokemonCard::displayInfo() const {
     cout << "Pokemon Card - Name: " << getCardName()
         << ", Type: " << pokemonType 
         << ", Evolution Level: " << evolutionLevel
-        << "of the family \"" << familyName
+        << " of the family \"" << familyName
         << ", HP: " << hp << "\"" << endl;
         
         cout << "Attacks:" << endl;

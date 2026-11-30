@@ -13,7 +13,7 @@ public:
     EnergyCard(string);
     virtual ~EnergyCard() override = default;
 
-    virtual void displayInfo() override;
+    virtual void displayInfo() const override;
     string getEnergyType() const;
 
 };

@@ -23,7 +23,7 @@ public:
     PokemonCard(string, string, string, int, int, int, string, int, int, string, int);
     virtual ~PokemonCard() override = default;
 
-    virtual void displayInfo() override;
+    virtual void displayInfo() const override;
     void attachEnergy();
     int getPokemonMaxHP() const;
     int getPokemonHp() const;

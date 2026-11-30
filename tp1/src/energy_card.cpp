@@ -9,7 +9,7 @@ energyType(energyType)
 {
 }
 
-void EnergyCard::displayInfo() {
+void EnergyCard::displayInfo() const {
     cout << "Energy Card - Name: " << getCardName() << ", Type: " << energyType << endl;
 }
 

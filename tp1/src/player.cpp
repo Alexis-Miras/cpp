@@ -16,7 +16,7 @@ void Player::addCardToBench(Card* card) {
 
 void Player::activatePokemonCard(int bchIdx) {
     if (bchIdx < 0 || bchIdx >= static_cast<int>(benchCards.size())) {
-        cout << "Unvailable action" << endl;
+        cout << "Unavailable action" << endl;
         return;
     }
     PokemonCard* pokemon = dynamic_cast<PokemonCard*>(benchCards[bchIdx]);

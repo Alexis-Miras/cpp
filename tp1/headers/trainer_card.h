@@ -2,6 +2,7 @@
 #define TRAINERCARD_H
 
 #include <string>
+#include <vector>
 #include "card.h"
 #include "pokemon_card.h"
 
@@ -14,7 +15,7 @@ public:
     TrainerCard(string, string);
     virtual ~TrainerCard() override = default;
 
-    virtual void displayInfo() override;
+    virtual void displayInfo() const override;
     void healAll(vector<PokemonCard*>&);
     string getTrainerEffect() const;
 

@@ -9,7 +9,7 @@ trainerEffect(trainerEffect)
 {
 }
 
-void TrainerCard::displayInfo() {
+void TrainerCard::displayInfo() const {
     cout << "Trainer Card - Name: " << getCardName() << ", Effect: " << trainerEffect << endl;
 }
 

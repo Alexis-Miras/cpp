@@ -12,7 +12,7 @@ public:
     Card(string);
     virtual ~Card() = default;
 
-    virtual void displayInfo() = 0;
+    virtual void displayInfo() const = 0;
     string getCardName() const;
 };
 
