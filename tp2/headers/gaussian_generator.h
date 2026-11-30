@@ -12,7 +12,7 @@ public:
     GaussianGenerator(int, double, double);
     virtual ~GaussianGenerator() override = default;
 
-    virtual std::vector<double> generateTimeSeries(int) override = 0;
+    virtual std::vector<double> generateTimeSeries(int) override;
 
 };
 

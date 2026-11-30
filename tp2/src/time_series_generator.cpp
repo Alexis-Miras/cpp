@@ -18,6 +18,6 @@ void TimeSeriesGenerator::printTimeSeries(const std::vector<double> v) const {
         std::cout << v[i] << std::endl;
     }
     // for (double val : v) {
-    //     std::cout << val << '\n';
+    //     std::cout << val << '\n'; // << std::endl;
     // }
 }
