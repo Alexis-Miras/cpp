@@ -1,6 +1,7 @@
 #include <iostream>
 #include "player.h"
-#include <energy_card.h>
+#include "energy_card.h"
+#include "trainer_card.h"
 
 using namespace std;
 
@@ -13,16 +14,16 @@ void Player::addCardToBench(Card* card) {
     benchCards.push_back(card);
 }
 
-void Player::activatePokemonCard(int c) {
-    if (c < 0 || c >= static_cast<int>(benchCards.size())) {
+void Player::activatePokemonCard(int bchIdx) {
+    if (bchIdx < 0 || bchIdx >= static_cast<int>(benchCards.size())) {
         cout << "Unvailable action" << endl;
         return;
     }
-    PokemonCard* pokemon = dynamic_cast<PokemonCard*>(benchCards[c]);
+    PokemonCard* pokemon = dynamic_cast<PokemonCard*>(benchCards[bchIdx]);
     if (pokemon != nullptr) {
         actionCards.push_back(pokemon);
         cout << playerName << " is activating a Pokemon Card: " << pokemon->getCardName() << endl;
-        benchCards.erase(benchCards.begin() + c);
+        benchCards.erase(benchCards.begin() + bchIdx);
     }
 }
 
@@ -35,7 +36,7 @@ void Player::attachEnergyCard(int actIdx, int bchIdx) {
     PokemonCard* pokemon = actionCards[actIdx];
     EnergyCard* energy = dynamic_cast<EnergyCard*>(benchCards[bchIdx]);
 
-    if (pokemon != nullptr) {
+    if (pokemon != nullptr && energy != nullptr) {
         pokemon->attachEnergy();
         cout << playerName << " is attaching Energy Card of type " << energy->getEnergyType()
         << " to the pokemon " << pokemon->getCardName() << endl;
@@ -63,28 +64,47 @@ void Player::attack(int actIdx, int attackIdx, Player& player, int opponentActId
         cout << "Unavailable action" << endl;
         return;
     }
-    
+
     PokemonCard* pokemon = actionCards[actIdx];
     PokemonCard* target = player.actionCards[opponentActIdx];
 
-    if (pokemon != nullptr && target != nullptr) {
-        int damage = 1;
-        target->setPokemonHp(pokemon->getPokemonHp() - damage);
+    if (pokemon == nullptr || target == nullptr ||
+        attackIdx < 0 || attackIdx >= pokemon->getAttacksCount()) {
+        cout << "Unavailable action" << endl;
+        return;
+    }
 
-        cout << playerName << " attacking " << player.playerName << "'s Pokemon " << target->getCardName()
-        << " with the Pokemon " << pokemon->getCardName() << " with its attack: " << "" << endl;
-        cout << "Reducing " << pokemon->getCardName() << " from " 
-        << player.playerName << "'s Pokemon's HP" << endl;
+    if (!pokemon->canAttack(attackIdx)) {
+        cout << "Not enough energy to perform this attack" << endl;
+        return;
+    }
 
-        if (target->getPokemonHp() <= 0) {
-            cout << "Pokemon " << target->getCardName() << " is fainted" << endl;
-            player.actionCards.erase(player.actionCards.begin() + opponentActIdx);
-        } else {
-            cout << "Pokemon " << target->getCardName() << " is still alive" << endl;
-        }
+    int damage = pokemon->getAttackDamage(attackIdx);
+    target->setPokemonHp(target->getPokemonHp() - damage);
+
+    cout << playerName << " attacking " << player.playerName << "'s Pokemon " << target->getCardName()
+    << " with the Pokemon " << pokemon->getCardName() << " with its attack: " << pokemon->getAttackName(attackIdx) << endl;
+    cout << "Reducing " << damage << " from " 
+    << player.playerName << "'s Pokemon's HP" << endl;
+
+    if (target->getPokemonHp() <= 0) {
+        cout << "Pokemon " << target->getCardName() << " is fainted" << endl;
+        player.actionCards.erase(player.actionCards.begin() + opponentActIdx);
+    } else {
+        cout << "Pokemon " << target->getCardName() << " is still alive" << endl;
     }
 }
 
-void Player::useTrainer(int c) {
-    cout << "Test" << endl;
+void Player::useTrainer(int bchIdx) {
+    if (bchIdx < 0 || bchIdx >= static_cast<int>(benchCards.size())) {
+        cout << "Unavailable action" << endl;
+        return;
+    }
+
+    TrainerCard* trainer = dynamic_cast<TrainerCard*>(benchCards[bchIdx]);
+    if (trainer != nullptr) {
+        cout << playerName << " is using the Trainer Card to \"" << trainer->getTrainerEffect() << "\"" << endl;
+        trainer->healAll(actionCards);
+        benchCards.erase(benchCards.begin() + bchIdx);
+    }
 }

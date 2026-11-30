@@ -52,10 +52,31 @@ void PokemonCard::attachEnergy() {
     }
 }
 
+int PokemonCard::getPokemonMaxHP() const {
+    return maxHP;
+}
+
+
 int PokemonCard::getPokemonHp() const {
     return hp;
 }
 
 void PokemonCard::setPokemonHp(int hp) {
     this->hp = hp;
+}
+
+int PokemonCard::getAttacksCount() const {
+    return attacks.size();
+}
+
+bool PokemonCard::canAttack(int attackIdx) const {
+    return get<1>(attacks[attackIdx]) >= get<0>(attacks[attackIdx]);
+}
+
+string PokemonCard::getAttackName(int attackIdx) const {
+    return get<2>(attacks[attackIdx]);
+}
+
+int PokemonCard::getAttackDamage(int attackIdx) const {
+    return get<3>(attacks[attackIdx]);
 }

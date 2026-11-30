@@ -13,6 +13,12 @@ void TrainerCard::displayInfo() {
     cout << "Trainer Card - Name: " << getCardName() << ", Effect: " << trainerEffect << endl;
 }
 
-void TrainerCard::healAll() {
-    cout << "heal all your action pokemon" << endl;
+void TrainerCard::healAll(vector<PokemonCard*>& actionCards) {
+    for (size_t i = 0; i < actionCards.size(); i++) {
+        actionCards[i]->setPokemonHp(actionCards[i]->getPokemonMaxHP());
+    }
+}
+
+string TrainerCard::getTrainerEffect() const {
+    return trainerEffect;
 }

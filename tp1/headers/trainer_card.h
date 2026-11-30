@@ -3,6 +3,7 @@
 
 #include <string>
 #include "card.h"
+#include "pokemon_card.h"
 
 using namespace std;
 
@@ -14,7 +15,8 @@ public:
     virtual ~TrainerCard() override = default;
 
     virtual void displayInfo() override;
-    void healAll();
+    void healAll(vector<PokemonCard*>&);
+    string getTrainerEffect() const;
 
 };
 

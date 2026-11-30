@@ -21,7 +21,6 @@ private:
 
 public:
     PokemonCard(string, string, string, int, int, int, string, int, int, string, int);
-    // PokemonCard("Bulbasaur", "Grass", "Bulbasaur", 1, 100, 2, "Leech Seed", 15, 3, "Vine Whip", 25)
     virtual ~PokemonCard() override = default;
 
     virtual void displayInfo() override;
@@ -29,6 +28,10 @@ public:
     int getPokemonMaxHP() const;
     int getPokemonHp() const;
     void setPokemonHp(int);
+    int getAttacksCount() const;
+    bool canAttack(int attackIdx) const;
+    string getAttackName(int attackIdx) const;
+    int getAttackDamage(int attackIdx) const;
 
 };
 
