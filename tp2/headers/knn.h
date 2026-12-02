@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include "time_series_dataset.h"
 
 class KNN {
 private:
@@ -14,6 +15,7 @@ public:
     virtual ~KNN() = default;
 
     double evaluate(const std::vector<int>&, const std::vector<double>&) const;
+    double evaluate(const TimeSeriesDataset&, const TimeSeriesDataset&, std::vector<int>&) const;
 };
 
 #endif

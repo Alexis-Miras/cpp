@@ -42,3 +42,36 @@ void TimeSeriesDataset::zNormalize(std::vector<double>& v) const {
         v[i] = (v[i] - mean) / stio;
     }
 }
+
+void TimeSeriesDataset::addTimeSeries(const std::vector<double>& v, int l) {
+    std::vector<double> s = v;
+    if (znormalize) {
+        zNormalize(s);
+    }
+    data.push_back(s);
+    labels.push_back(l);
+    numberOfSamples++;
+    if (static_cast<int>(s.size()) > maxLength) {
+        maxLength = static_cast<int>(s.size());
+    }
+}
+
+void TimeSeriesDataset::addTimeSeries(const std::vector<double>& v) {
+    std::vector<double> s = v;
+    if (znormalize) {
+        zNormalize(s);
+    }
+    data.push_back(s);
+    numberOfSamples++;
+    if (static_cast<int>(s.size()) > maxLength) {
+        maxLength = static_cast<int>(s.size());
+    }
+}
+
+const std::vector<std::vector<double>>& TimeSeriesDataset::getData() const {
+    return data;
+}
+
+const std::vector<int>& TimeSeriesDataset::getLabels() const {
+    return labels;
+}

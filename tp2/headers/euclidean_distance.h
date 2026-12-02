@@ -1,5 +1,5 @@
-#ifndef SIMILARITY_H
-#define SIMILARITY_H
+#ifndef EUCLIDEANDISTANCE_H
+#define EUCLIDEANDISTANCE_H
 
 #include <cmath>
 #include <vector>

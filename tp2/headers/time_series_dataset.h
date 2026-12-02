@@ -17,8 +17,12 @@ public:
     virtual ~TimeSeriesDataset() = default;
 
     void zNormalize(std::vector<double>&) const;
-    // 7 - Dynamic Time Warping (DTW)
-    // 8 - (Bonus) Edit Real Sequences
+
+    void addTimeSeries(const std::vector<double>&, int);
+    void addTimeSeries(const std::vector<double>&);
+
+    const std::vector<std::vector<double>>& getData() const;
+    const std::vector<int>& getLabels() const;
     
 };
 
