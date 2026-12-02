@@ -1,10 +1,11 @@
+#include <cmath>
 #include "sin_wave_generator.h"
 
 SinWaveGenerator::SinWaveGenerator():
 TimeSeriesGenerator(),
-frequency(0),
-amplitude(0),
-phase(0)
+frequency(1.0),
+amplitude(1.0),
+phase(0.0)
 {
 }
 
@@ -18,8 +19,13 @@ phase(p)
 
 std::vector<double> SinWaveGenerator::generateTimeSeries(int n) {
     std::vector<double> v = {};
+
+    if (n <= 0) {
+        return v;
+    }
+
     for (int i = 0; i < n; i++) {
-        double x = this->amplitude * sin(this->frequency * i + this->phase);
+        double x = amplitude * std::sin(frequency * i + phase);
         v.push_back(x);
     }
     return v;

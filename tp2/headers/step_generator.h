@@ -4,8 +4,6 @@
 #include "time_series_generator.h"
 
 class StepGenerator : public TimeSeriesGenerator {
-private:
-    int n;
 public:
     StepGenerator();
     StepGenerator(int);

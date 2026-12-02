@@ -3,11 +3,13 @@
 StepGenerator::StepGenerator():
 TimeSeriesGenerator()
 {
+    std::srand(this->getSeed());
 }
 
 StepGenerator::StepGenerator(int seed):
 TimeSeriesGenerator(seed)
 {
+    std::srand(this->getSeed());
 }
 
 std::vector<double> StepGenerator::generateTimeSeries(int n) {
@@ -21,8 +23,8 @@ std::vector<double> StepGenerator::generateTimeSeries(int n) {
     v.push_back(previous);
 
     for (int i = 1; i < n; i++) {
-        if (rand()%2 != 0) {
-            previous = rand() %101;
+        if (std::rand() % 2  != 0) {
+            previous = std::rand() %101;
         }
         v.push_back(previous);
     }

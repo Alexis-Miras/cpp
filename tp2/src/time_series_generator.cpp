@@ -11,13 +11,13 @@ seed(seed)
 {
 }
 
-// std::vector<double> TimeSeriesGenerator::generateTimeSeries(int n) {}
+int TimeSeriesGenerator::getSeed() const {
+    return this->seed;
+}
 
-void TimeSeriesGenerator::printTimeSeries(const std::vector<double> v) const {
+void TimeSeriesGenerator::printTimeSeries(const std::vector<double>& v) {
     for (size_t i = 0; i < v.size(); i++) {
-        std::cout << v[i] << std::endl;
+        std::cout << v[i] << ", ";
     }
-    // for (double val : v) {
-    //     std::cout << val << '\n'; // << std::endl;
-    // }
+    std::cout << std::endl;
 }

@@ -11,8 +11,9 @@ public:
     TimeSeriesGenerator(int);
     virtual ~TimeSeriesGenerator() = default;
 
+    int getSeed() const;
     virtual std::vector<double> generateTimeSeries(int) = 0;
-    void printTimeSeries(const std::vector<double>) const;
+    static void printTimeSeries(const std::vector<double>&);
 };
 
 #endif
