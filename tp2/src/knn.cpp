@@ -46,13 +46,8 @@ double KNN::evaluate(const TimeSeriesDataset& trainData, const TimeSeriesDataset
             dist.emplace_back(d, j);
         }
 
-        // les kk plus proches voisins en tête
-        std::partial_sort(dist.begin(), dist.begin() + kk, dist.end());
+        std::sort(dist.begin(), dist.begin() + kk, dist.end());
 
-        // Vote majoritaire : pour chaque voisin, on compte combien de voisins
-        // ont la même classe. En cas d'égalité, la classe du voisin le plus
-        // proche l'emporte (on parcourt dans l'ordre des distances et on ne
-        // remplace que si le compte est strictement supérieur).
         int bestLabel = -1;
         int bestCount = 0;
         for (size_t i = 0; i < kk; i++) {
