@@ -14,7 +14,6 @@ public:
     KNN(int, std::string);
     virtual ~KNN() = default;
 
-    double evaluate(const std::vector<int>&, const std::vector<double>&) const;
     double evaluate(const TimeSeriesDataset&, const TimeSeriesDataset&, std::vector<int>&) const;
 };
 
